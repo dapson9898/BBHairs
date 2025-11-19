@@ -36,9 +36,10 @@ function renderCart() {
         const subtotal = item.price * item.quantity;
         total += subtotal;
         const tr = document.createElement("tr");
+        console.log(item.image)
         tr.innerHTML = `
           <td><img src="${
-              item.image || "./wig.jpeg"
+              item.image || "../wig.jpeg"
           }" class="product-img me-2"> ${item.name}</td>
           <td>
             Length: ${item.variants.length}<br>

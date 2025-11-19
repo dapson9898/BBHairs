@@ -1,7 +1,6 @@
 let pid;
 const urlParams = new URLSearchParams(window.location.search);
 pid = urlParams.get("id") - 1;
-console.log(pid);
 
 // Populate page
 document.getElementById("productName").textContent = product[pid].name;
@@ -103,12 +102,11 @@ document.getElementById("addToCartBtn").addEventListener("click", () => {
     const finalPrice = updatePrice();
 
     const cart = readCart();
-    const existing = cart.find(
-        (item) =>
-            item.id === product.id &&
-            JSON.stringify(item.variants) === JSON.stringify(selectedVariants)
+    console.log(cart)
+    console.log(JSON.stringify(selectedVariants))
+    const existing = cart.find((item) =>
+            item.id === product[pid].id && JSON.stringify(item.variants) === JSON.stringify(selectedVariants)
     );
-
     if (existing) {
         existing.quantity += quantity;
     } else {
@@ -117,6 +115,7 @@ document.getElementById("addToCartBtn").addEventListener("click", () => {
             name: product[pid].name,
             price: finalPrice,
             quantity: quantity,
+            image: product[pid].images[0],
             variants: selectedVariants,
         });
     }

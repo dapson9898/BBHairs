@@ -104,12 +104,12 @@ function addToCart(productId) {
         existing.quantity += 1;
     } else {
         productId--;
-        console.log(products[productId]);
         cart.push({
             id: products[productId].id,
             name: products[productId].name,
             price: products[productId].basePrice,
             quantity: 1,
+            image: products[productId].images[0],
             variants: {
                 length: products[productId].variants.length[0].name,
                 texture: products[productId].variants.texture[0].name,

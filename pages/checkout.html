@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Checkout - B B Hair</title>
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <style>
+            .product-img {
+                max-width: 80px;
+                border-radius: 5px;
+            }
+            .table td,
+            .table th {
+                vertical-align: middle;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navbar -->
+        <nav
+            class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top"
+        >
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">B B Hair</a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./product.html">Shop</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item" id="loginNav">
+                            <a class="nav-link" href="#">Login / Sign Up</a>
+                        </li>
+                        <li class="nav-item dropdown d-none" id="profileNav">
+                            <a
+                                class="nav-link dropdown-toggle"
+                                href="#"
+                                id="navbarDropdown"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                            >
+                                <span id="userName">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="#"
+                                        >Profile</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        class="dropdown-item"
+                                        href="#"
+                                        id="logoutBtn"
+                                        >Logout</a
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item position-relative ms-3">
+                            <a class="nav-link" href="#">
+                                🛒 Cart
+                                <span class="badge bg-danger" id="cartCount"
+                                    >0</span
+                                >
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Checkout Section -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="mb-4">Order Summary</h2>
+
+                <!-- Cart Table -->
+                <div class="table-responsive mb-4">
+                    <table
+                        class="table table-bordered align-middle"
+                        id="checkoutTable"
+                    >
+                        <thead class="table-light">
+                            <tr>
+                                <th>Product</th>
+                                <th>Variants</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Cart items injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-4"
+                >
+                    <h4>Total: ₦<span id="checkoutTotal">0</span></h4>
+                </div>
+
+                <!-- Customer Details -->
+                <div class="card p-4">
+                    <h5>Customer Details</h5>
+                    <form id="checkoutForm">
+                        <div class="mb-3">
+                            <label for="nameInput" class="form-label"
+                                >Full Name</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="nameInput"
+                                required
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label for="phoneInput" class="form-label"
+                                >Phone Number</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="phoneInput"
+                                required
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label for="addressInput" class="form-label"
+                                >Delivery Address</label
+                            >
+                            <textarea
+                                class="form-control"
+                                id="addressInput"
+                                rows="3"
+                                required
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            Confirm Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-light py-4 mt-5">
+            <div class="container text-center">
+                <p>© 2025 B B Hair. All rights reserved.</p>
+                <p>Contact: +2348145350042</p>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS Bundle -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="./javascript/checkout.js"></script>
+    </body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            padding: 20px;
+            color: #222;
+        }
+        h2 { margin-bottom: 10px; }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+        }
+        label { font-weight: bold; display: block; margin: 10px 0 5px; }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background: black;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .small-btn {
+            background: #444;
+            padding: 5px 8px;
+            font-size: 13px;
+        }
+        .list-box {
+            margin-top: 8px;
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .item {
+            background: #ddd;
+            padding: 6px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+        .success {
+            padding: 10px;
+            margin-top: 20px;
+            background: #c8f7c5;
+            color: #0a7b00;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Add New Product</h2>
+
+<div class="section">
+    <label>Product Name</label>
+    <input type="text" id="name" placeholder="e.g Bone Straight">
+
+    <label>Base Price</label>
+    <input type="number" id="basePrice" placeholder="e.g. 50000">
+
+    <label>Category</label>
+    <select id="category">
+        <option value="Wigs">Wigs</option>
+        <option value="Bundles">Bundles</option>
+        <option value="Closures">Closures</option>
+        <option value="Frontals">Frontals</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Hot Product?</label>
+    <div>
+        <input type="radio" name="hot" value="true"> True
+        <input type="radio" name="hot" value="false" checked> False
+    </div>
+
+    <label>Description</label>
+    <textarea id="description" rows="3" placeholder="About product..."></textarea>
+</div>
+
+
+<!-- IMAGES -->
+<div class="section">
+    <h3>Images</h3>
+    <input type="text" id="imageInput" placeholder="Enter image URL">
+    <button class="small-btn" onclick="addImage()">Add Image</button>
+
+    <div id="imageList" class="list-box"></div>
+</div>
+
+
+<!-- VARIANT LENGTH -->
+<div class="section">
+    <h3>Length Variants</h3>
+    <input type="text" id="lengthName" placeholder='Length (e.g. 12")' value='Length (e.g. 12")'>
+    <input type="number" id="lengthPrice" placeholder="Additional Price" value="0">
+
+    <button class="small-btn" onclick="addLength()">Add Length</button>
+
+    <div id="lengthList" class="list-box"></div>
+</div>
+
+
+<!-- VARIANT TEXTURE -->
+<div class="section">
+    <h3>Texture Variants</h3>
+    <input type="text" id="textureName" placeholder="Texture (Body Wave)" value="Texture (Body Wave)">
+    <input type="number" id="texturePrice" placeholder="Additional Price" value="0">
+
+    <button class="small-btn" onclick="addTexture()">Add Texture</button>
+
+    <div id="textureList" class="list-box"></div>
+</div>
+
+
+<!-- VARIANT COLOR -->
+<div class="section">
+    <h3>Color Variants</h3>
+    <input type="text" id="colorName" placeholder="Color" value="Black">
+    <input type="number" id="colorPrice" placeholder="Additional Price" value="0">
+
+    <button class="small-btn" onclick="addColor()">Add Color</button>
+
+    <div id="colorList" class="list-box"></div>
+</div>
+
+
+<button onclick="saveProduct()">Save Product</button>
+
+<div id="successBox" class="success">Product Added Successfully!</div>
+
+
+
+<script src="../javascript/admin.js"></script>
+
+</body>
+</html>
